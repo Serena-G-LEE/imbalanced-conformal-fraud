@@ -43,8 +43,11 @@ Workflow:
 
 5. Roll back a merged feature as a unit with `git revert -m 1 <merge-commit>`.
 
-`exp/` branches carry config overrides and result summaries only; datasets and raw result files are
-ignored by `.gitignore` and never enter version control.
+`exp/` branches carry config overrides and result summaries only; datasets, per-seed CSVs,
+`run_metadata.json` and the training-time figures are ignored by `.gitignore` and never enter version
+control. The one exception is the six seed-averaged stage summaries (`results/<dataset>_stage<n>_summary_metrics.csv`),
+which are versioned because they are the provenance of the README tables — see
+[Results archive](README.md#results-archive).
 
 ## Commit messages
 
@@ -63,6 +66,8 @@ chore: pin minimum runtime dependency versions
 - Random seeds come from the config (`42 43 44 45 46`); a change to the seed set belongs in its own
   commit so the resulting tables stay comparable.
 - Report results as mean ± standard deviation across seeds, and never commit data files, checkpoints or
-  `results/` outputs.
+  raw run outputs. The only result files under version control are the seed-averaged
+  `results/*_summary_metrics.csv` summaries; per-seed CSVs, `run_metadata.json` and the training-time
+  PNGs stay ignored.
 - Any change to `src/conformal.py` must keep `python3 -m unittest discover -s tests` green, since the
   coverage tests encode the guarantee the repository claims.
