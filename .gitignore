@@ -5,7 +5,10 @@ data/
 !configs/*.csv
 
 # Experiment outputs
-results/
+# The seed-averaged stage summaries are versioned (README: "Results archive");
+# per-seed CSVs, run_metadata.json and the training-time PNGs stay out.
+results/*
+!results/*_summary_metrics.csv
 logs/
 
 # Python
