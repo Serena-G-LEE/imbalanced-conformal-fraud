@@ -783,11 +783,11 @@ results/<dataset>/
 
 The metric CSVs are prefixed with the dataset name (`ulb_summary_metrics.csv`,
 `ieee_cis_summary_metrics.csv`, and the matching `*_per_seed_metrics.csv`), so files copied out of
-`results/` stay identifiable. Only the seed-averaged summaries are versioned — see the
-[Results archive](#results-archive) for the six committed files, the figures drawn from them and the
-commands that produce both; the per-seed CSV, `run_metadata.json` and the training-time PNGs are
-gitignored. `<dataset>_summary_metrics.csv` is the table to read. For each
-`(model, variant, method, alpha)` it reports
+`results/` stay identifiable, and `<dataset>_summary_metrics.csv` is the table to read (committed here as
+`results/<dataset>_stage<n>_summary_metrics.csv`). Only those seed-averaged summaries are versioned — see
+the [Results archive](#results-archive) for the six files, the figures drawn from them and the commands
+that produce both — while the per-seed CSV, `run_metadata.json` and the training-time PNGs are gitignored.
+For each `(model, variant, method, alpha)` the summary reports
 `coverage_fraud_mean/std`, `coverage_normal_mean/std`, `coverage_mean/std`, `triage_rate_mean/std`,
 `empty_rate_mean/std`, `fraud_triage_capture_mean`, `mean_set_size_mean`,
 `singleton_fraud_precision_mean`, `singleton_fraud_recall_mean`, `pr_auc_mean/std`,
